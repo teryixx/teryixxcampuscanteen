@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-bg">
+
+<div class="login-container">
+    <h1>Welcome to Campus Canteen</h1>
+    <form action="{{ url_for('login_user') }}" method="POST">
+        <input type="text" name="username" placeholder="Enter your username" required>
+        <input type="password" name="password" placeholder="Enter your password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="error-message">
+            {{ messages[0] }}
+        </div>
+        {% endif %}
+    {% endwith %}
+</div>
+
+</body>
+</html>
